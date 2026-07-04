@@ -1,8 +1,15 @@
 const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const fs = require('fs');
 
-const dbPath = path.resolve(__dirname, 'fieldops.db');
+// Vercel serverless environments require writing to /tmp
+const isVercel = process.env.VERCEL || process.env.NOW_BUILDER;
+const dbDir = isVercel ? '/tmp' : __dirname;
+const dbPath = path.join(dbDir, 'fieldops.db');
+
+console.log('Database path:', dbPath);
+
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {
     console.error('Error connecting to database:', err.message);

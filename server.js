@@ -293,9 +293,13 @@ app.get('/api/stats', requireAdmin, async (req, res) => {
 // Start the server
 async function start() {
   await initDB();
-  app.listen(PORT, () => {
-    console.log(`FieldOps Server running on port ${PORT}`);
-  });
+  if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+      console.log(`FieldOps Server running on port ${PORT}`);
+    });
+  }
 }
 
 start();
+
+module.exports = app;
