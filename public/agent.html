@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FieldOps - Agent Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="agent-dashboard">
+  
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fa-solid fa-compass-drafting"></i> FieldOps
+    </div>
+    <div class="nav-user">
+      <div class="user-badge">
+        <i class="fa-solid fa-helmet-safety"></i>
+        <span>Agent Portal</span>
+      </div>
+      <button class="btn btn-danger logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="app-container">
+
+    <!-- Mini stats header for agent -->
+    <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+      
+      <div class="metric-card glass-panel warning">
+        <div class="metric-title">My Pending</div>
+        <div class="metric-value" id="agent-pending-count">0</div>
+        <div class="metric-trend"><i class="fa-solid fa-pause"></i> Awaiting start</div>
+      </div>
+
+      <div class="metric-card glass-panel info">
+        <div class="metric-title">In Progress</div>
+        <div class="metric-value" id="agent-progress-count">0</div>
+        <div class="metric-trend"><i class="fa-solid fa-spinner"></i> Under active check</div>
+      </div>
+
+      <div class="metric-card glass-panel success">
+        <div class="metric-title">Completed</div>
+        <div class="metric-value" id="agent-completed-count">0</div>
+        <div class="metric-trend"><i class="fa-solid fa-circle-check"></i> Work done</div>
+      </div>
+
+    </div>
+
+    <!-- Assigned Tasks List -->
+    <section>
+      <div class="tasks-section-header">
+        <h3>My Assigned Inspections</h3>
+      </div>
+      <div class="tasks-grid" id="agent-tasks-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Update Task Drawer (Overlay) -->
+  <div class="modal-overlay" id="update-drawer">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>Update Inspection Status</h3>
+        <button class="close-btn" id="close-drawer-btn">&times;</button>
+      </div>
+      <form id="update-task-form">
+        <input type="hidden" id="update-task-id">
+
+        <div class="form-group">
+          <label for="update-status">Current Status</label>
+          <select id="update-status" class="form-control" required>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="update-notes">Inspection Notes</label>
+          <textarea id="update-notes" class="form-control" rows="4" placeholder="Enter findings, issues, or details from the site..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          Save Changes <i class="fa-solid fa-floppy-disk"></i>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
